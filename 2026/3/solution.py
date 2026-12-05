@@ -14,31 +14,17 @@ def parse_input(file_path: str):
 
 def solve_part1(data: list[list[str]]) -> int:
     ans = 0
+    rows = len(data)
+    cols = len(data[0])
 
-    for i in range(len(data)):
-        for j in range(len(data[i])):
-            possible_i = i
-            possible_j = j
-
+    for i in range(rows):
+        for j in range(cols):
             if data[i][j] == "#":
-                while possible_i + 1 < len(data) and possible_j + 1 < len(data[i]):
-                    is_valid = True
+                for d in range(1, min(rows - i, cols - j)):
+                    corners = [(i + d, j), (i, j + d), (i + d, j + d)]
 
-                    for el in [
-                        [i, j],
-                        [possible_i + 1, j],
-                        [i, possible_j + 1],
-                        [possible_i + 1, possible_j + 1],
-                    ]:
-                        if data[el[0]][el[1]] != "#":
-                            is_valid = False
-                            break
-
-                    if is_valid:
+                    if all(data[r][c] == "#" for r, c in corners):
                         ans += 1
-
-                    possible_j += 1
-                    possible_i += 1
 
     return ans
 
