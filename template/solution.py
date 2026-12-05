@@ -31,7 +31,7 @@ if __name__ == "__main__":
     script_dir = Path(__file__).parent
     input_path = script_dir / input_file
 
-    data = parse_input(input_path)
+    data = parse_input(str(input_path))
 
     if data:
         print(f"--- Part 1 ({input_file}) ---")
