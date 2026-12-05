@@ -31,7 +31,27 @@ def solve_part1(data: list[list[str]]) -> int:
 
 def solve_part2(data: list[list[str]]) -> int:
     ans = 0
-    return ans
+    trees = set()
+    rows = len(data)
+    cols = len(data[0])
+
+    for i in range(rows):
+        for j in range(cols):
+            if data[i][j] == "#":
+                trees.add((i, j))
+
+    for tree in trees:
+        for a in range(-(rows - 1), rows):
+            for b in range(-(cols - 1), cols):
+                if a == 0 and b == 0:
+                    continue
+                r, c = tree
+                corners = [(r + a, c + b), (r + a + b, c + b - a), (r + b, c - a)]
+
+                if all((r, c) in trees for r, c in corners):
+                    ans += 1
+
+    return ans // 4
 
 
 if __name__ == "__main__":
